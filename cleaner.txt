@@ -1,0 +1,127 @@
+// ================= SMART CLEANING ROBOT =================
+// Arduino UNO + HC05 + L298N + Water Pump
+
+// Motor Driver Pins
+#define ENA 5
+#define IN1 6
+#define IN2 7
+#define IN3 8
+#define IN4 9
+#define ENB 10
+
+// Water Pump Pin
+#define PUMP 11
+
+char command;
+
+void setup() {
+
+  // Motor Pins
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENB, OUTPUT);
+
+  // Pump
+  pinMode(PUMP, OUTPUT);
+
+  // Start Serial Communication
+  Serial.begin(9600);
+
+  // Motor Speed
+  analogWrite(ENA, 200);
+  analogWrite(ENB, 200);
+
+  // Stop everything initially
+  stopRobot();
+  digitalWrite(PUMP, LOW);
+}
+
+void loop() {
+
+  // Check Bluetooth Data
+  if (Serial.available()) {
+    command = Serial.read();
+
+    // ================= MOVEMENT =================
+
+    if (command == 'F') {
+      forward();
+    }
+
+    else if (command == 'B') {
+      backward();
+    }
+
+    else if (command == 'L') {
+      left();
+    }
+
+    else if (command == 'R') {
+      right();
+    }
+
+    else if (command == 'S') {
+      stopRobot();
+    }
+
+    // ================= WATER PUMP =================
+
+    else if (command == 'W') {
+      digitalWrite(PUMP, HIGH);
+    }
+
+    else if (command == 'w') {
+      digitalWrite(PUMP, LOW);
+    }
+  }
+}
+
+// ================= FUNCTIONS =================
+
+void forward() {
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+void backward() {
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+void left() {
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+void right() {
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+void stopRobot() {
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
